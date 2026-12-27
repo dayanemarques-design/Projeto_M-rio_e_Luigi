@@ -1,15 +1,474 @@
-img{
-    height: 200px;
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Mukta', sans-serif;
 }
+
+html {
+    width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+
+    background-color: #080a0e;
+}
+
+
+/* CABEÇALHO */
+
+.header {
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 15px 4%;
+
+    position: relative;
+    z-index: 2;
+}
+
+.header img {
+    width: 60px;
+    height: auto;
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header a {
+    color: white;
+
+    font-size: 20px;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+.header a:hover {
+    color: #C51111;
+}
+
+
+/* CONTEÚDO PRINCIPAL */
+
+.caixa-principal {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    flex: 1;
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 20px 5%;
+}
+
+
+/* CAIXA DE TEXTO */
+
+.caixa-texto {
+    width: 50%;
+    max-width: 600px;
+    min-width: 0;
+}
+
+
+/* LOGO PRINCIPAL */
+
+.logo-mario {
+    display: block;
+
+    width: 75%;
+    max-width: 350px;
+    height: auto;
+
+    margin-bottom: 20px;
+}
+
+
+/* PARÁGRAFOS */
+
+p {
+    color: white;
+
+    font-size: clamp(15px, 1.4vw, 20px);
+    line-height: 1.5;
+
+    text-align: justify;
+
+    margin-bottom: 15px;
+}
+
+
+/* BOTÕES */
 
 button {
     color: white;
     background-color: #C51111;
-    border-radius: 3px;
+
     border: none;
-    width: 200px;
-    height: 50px;
+    border-radius: 5px;
+
+    padding: 15px 25px;
+
+    min-height: 48px;
+
     cursor: pointer;
+
     text-transform: uppercase;
     font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #900b0b;
+}
+
+
+/* IMAGEM MARIO E LUIGI */
+
+.imagem-mario-luigi {
+    width: 42%;
+    max-width: 450px;
+
+    max-height: min(60vh, 450px);
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* VÍDEO DE FUNDO */
+
+.caixa-video {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+
+    overflow: hidden;
+}
+
+.caixa-video video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* MÁSCARA DO VÍDEO */
+
+.mascara-video {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        109deg,
+        rgba(10, 12, 16, 0.99) 15%,
+        rgba(10, 12, 16, 0.7) 50%,
+        rgba(10, 12, 16, 0.99) 85%
+    );
+}
+
+
+/* WHATSAPP */
+
+.link-whatsapp {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.link-whatsapp img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* FUNDO ESCURO DO FORMULÁRIO */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+.overlay.ativo {
+    display: flex;
+}
+
+
+/* FORMULÁRIO */
+
+.formulario-contato {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    width: 100%;
+    max-width: 400px;
+
+    max-height: 100%;
+
+    overflow-y: auto;
+
+    margin: auto;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.formulario-contato h2 {
+    text-align: center;
+
+    font-size: 24px;
+
+    color: #222;
+
+    margin-bottom: 10px;
+}
+
+
+/* CAMPOS */
+
+.formulario-contato input,
+.formulario-contato textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.formulario-contato input:focus,
+.formulario-contato textarea:focus {
+    border-color: #18d80f;
+}
+
+.formulario-contato textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+
+/* BOTÃO DO FORMULÁRIO */
+
+.formulario-contato button[type="submit"] {
+    width: 100%;
+}
+
+
+/* BOTÃO FECHAR */
+
+.botao-fechar {
+    position: absolute;
+
+    top: 5px;
+    right: 5px;
+
+    background: transparent;
+
+    color: #333;
+
+    font-size: 28px;
+
+    padding: 0 10px;
+
+    min-height: 35px;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+.botao-fechar:hover {
+    background: transparent;
+    color: #C51111;
+}
+
+
+/* TELAS MENORES */
+
+@media (max-width: 900px) {
+
+    .caixa-principal {
+        gap: 20px;
+        padding: 20px 4%;
+    }
+
+    .caixa-texto {
+        width: 55%;
+    }
+
+    .imagem-mario-luigi {
+        width: 40%;
+        max-height: 45vh;
+    }
+
+    .logo-mario {
+        max-width: 280px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .header a {
+        font-size: 16px;
+    }
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .header {
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+    .header img {
+        width: 50px;
+    }
+
+    .header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header a {
+        font-size: 14px;
+    }
+
+    .caixa-principal {
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 15px;
+
+        padding: 20px;
+    }
+
+    .caixa-texto {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .logo-mario {
+        width: 65%;
+        max-width: 230px;
+
+        margin: 0 auto 15px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .imagem-mario-luigi {
+        width: 65%;
+
+        max-width: 250px;
+        max-height: 30vh;
+    }
+
+    .link-whatsapp {
+        width: 45px;
+        height: 45px;
+
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .formulario-contato {
+        padding: 25px 20px;
+    }
 }

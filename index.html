@@ -4,16 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="style.css">
+
     <title>Mario Bros</title>
 </head>
 
 <body>
-    <img src="./img/logo.png" alt="logo do mario bros">
-    <p> Encanadores Mário e Luigi - Resolvemos seus problemas hidráulicos com estilo! </p>
-    <p> Você já se encontrou em uma situação de emergência com encanamento ou torneiras que não param de pingar? Não se preocupe, porque estamos com os encanadores mais famosos do Reino dos Cogumelos - Mario e Luigi </p>
 
-    <button> Entre em contato </button>
+    <header class="header">
+
+        <img
+            src="./img/logo-header.png"
+            alt="Logo Mario"
+            class="logo-header"
+        >
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#" id="link-contato">Fale Conosco</a>
+            <a href="#">Nossos Serviços</a>
+        </nav>
+
+    </header>
+
+    <main class="caixa-principal">
+
+        <div class="caixa-texto">
+
+            <img
+                src="./img/logo.png"
+                alt="Logo Mario Bros"
+                class="logo-mario"
+            >
+
+            <p>
+                Encanadores Mário e Luigi - Resolvemos seus
+                problemas hidráulicos com estilo!
+            </p>
+
+            <p>
+                Você já se encontrou em uma situação de
+                emergência com encanamento ou torneiras
+                que não param de pingar?
+
+                Não se preocupe, porque estamos com os
+                encanadores mais famosos do Reino dos
+                Cogumelos - Mario e Luigi.
+            </p>
+
+            <button
+                type="button"
+                id="botao-contato"
+            >
+                Entre em contato
+            </button>
+
+        </div>
+
+        <img
+            src="./img/mario.png"
+            alt="Mario e Luigi"
+            class="imagem-mario-luigi"
+        >
+
+    </main>
+
+    <div class="caixa-video">
+
+        <video autoplay muted loop playsinline>
+            <source src="./img/video.mp4" type="video/mp4">
+        </video>
+
+        <div class="mascara-video"></div>
+
+    </div>
+
+    <a
+        class="link-whatsapp"
+        href="https://api.whatsapp.com/send?phone=5511999999999&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Entrar em contato pelo WhatsApp"
+    >
+
+        <img
+            src="./img/whatsapp.png"
+            alt="WhatsApp"
+        >
+
+    </a>
+
+    <!-- Fundo escuro do formulário -->
+
+    <div class="overlay" id="overlay">
+
+        <form class="formulario-contato" id="formulario">
+
+            <button
+                type="button"
+                class="botao-fechar"
+                id="fechar-formulario"
+                aria-label="Fechar formulário"
+            >
+                &times;
+            </button>
+
+            <h2>Entre em contato</h2>
+
+            <input
+                type="text"
+                name="nome"
+                placeholder="Seu nome"
+                aria-label="Seu nome"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Seu e-mail"
+                aria-label="Seu e-mail"
+                required
+            >
+
+            <textarea
+                name="mensagem"
+                placeholder="Sua mensagem"
+                aria-label="Sua mensagem"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Pedir orçamento
+            </button>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
-
 </html>
